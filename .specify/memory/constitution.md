@@ -1,55 +1,55 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- 
+Sync Impact Report:
+Version change: N/A (initial version) → 1.0.0
+Modified principles: N/A
+Added sections: All principles and sections added as initial content
+Removed sections: N/A
+Templates requiring updates: N/A (initial creation)
+Follow-up TODOs: None
+-->
+# Todo App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Spec Adherence
+All development strictly follows the provided specification. No additional features beyond what is explicitly described in the spec. If something is ambiguous, note it in comments but do not assume or extend functionality.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Clean Code Standards
+Follow PEP 8: 4-space indentation, 79-char line limit, snake_case for variables/functions. Use meaningful names (e.g., add_task instead of add). Implement modular structure using classes where appropriate (e.g., Task, TodoList). Keep functions short and single-responsibility.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Error Handling
+Use try-except for common errors (e.g., KeyError for invalid IDs). Provide user-friendly error messages to users. Handle edge cases gracefully without crashing the application.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### No Globals
+Encapsulate all state in classes rather than using global variables. Maintain clean separation of concerns by keeping data and functionality within appropriate class boundaries.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Console Interaction
+Use input() for command processing. Implement a continuous loop with supported commands: 'add', 'delete <id>', 'update <id> <field> <value>', 'view', 'mark <id>', 'exit'. Maintain a responsive and intuitive command-line interface.
 
-### [PRINCIPLE_6_NAME]
+### Status Display Convention
+Use '[ ]' for incomplete tasks and '[x]' for complete tasks in the view list. Maintain consistent visual representation of task completion status for user clarity.
 
+## Additional Constraints
 
-[PRINCIPLE__DESCRIPTION]
+### In-Memory Storage
+Store all tasks in a list of Task objects in memory only. No persistence to files or databases. Data will be lost when the application exits. This is intentional for Phase 1 requirements.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Task Structure
+Each Task must have: id (int, auto-increment), title (str), description (str), complete (bool, default False). Maintain these attributes consistently across all operations.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Technology Constraints
+Use Python 3.10+ built-ins only. No external libraries unless explicitly specified in requirements. Leverage standard library components exclusively to maintain simplicity and portability.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Implementation Process
+When given a spec, generate code as a single Python file or module snippet. Include docstrings for classes/functions. If updating existing code, provide diffs or full updated file. End with a test suggestion.
+
+### Testing Approach
+After implementation, suggest testing approach: e.g., "Run the app and test adding a task." Verify all specified functionality works as expected before considering implementation complete.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All development must comply with these constitutional principles. Amendments require explicit documentation and approval process. All code reviews must verify compliance with these principles. When in doubt, prioritize simplicity and adherence to the specification over additional functionality.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-01-01 | **Last Amended**: 2025-12-30
