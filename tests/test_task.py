@@ -51,11 +51,11 @@ class TestTask(unittest.TestCase):
         Test the string representation of a task.
         """
         task = Task(1, "Test Title", "Test Description", False)
-        expected = "[ ] 1. Test Title - Test Description"
+        expected = "[ ] 1. (medium) Test Title - Test Description"
         self.assertEqual(str(task), expected)
-        
+
         task.complete = True
-        expected = "[x] 1. Test Title - Test Description"
+        expected = "[x] 1. (medium) Test Title - Test Description"
         self.assertEqual(str(task), expected)
     
     def test_task_empty_title_error(self):
@@ -77,7 +77,11 @@ class TestTask(unittest.TestCase):
             "id": 1,
             "title": "Test Title",
             "description": "Test Description",
-            "complete": True
+            "complete": True,
+            "priority": "medium",
+            "tags": [],
+            "due_date": None,
+            "recurrence": "none"
         }
         self.assertEqual(task.to_dict(), expected_dict)
 
